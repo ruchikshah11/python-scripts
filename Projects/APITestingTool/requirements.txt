@@ -1,0 +1,2 @@
+# No third-party Python packages required.
+# Python 3.8+; Tkinter/Tcl/Tk for desktop GUI.

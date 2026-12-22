@@ -1,0 +1,6 @@
+{
+  "name": "Health check",
+  "method": "GET",
+  "url": "http://127.0.0.1:8765/health",
+  "checks": [{"type":"status","equals":200},{"type":"json","pointer":"/status","equals":"ok"}]
+}

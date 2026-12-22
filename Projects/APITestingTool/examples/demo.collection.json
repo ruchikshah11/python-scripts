@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "name": "Local API workflow demo",
+  "variables": {"baseUrl": "http://127.0.0.1:8765", "name": "Demo"},
+  "requests": [
+    {
+      "name": "Health",
+      "method": "GET",
+      "url": "{{baseUrl}}/health",
+      "checks": [{"type":"status","equals":200},{"type":"json","pointer":"/status","equals":"ok"}]
+    },
+    {
+      "name": "Create user and capture ID",
+      "method": "POST",
+      "url": "{{baseUrl}}/users",
+      "body": {"type":"json","content":{"name":"{{name}}"}},
+      "checks": [{"type":"status","equals":201}],
+      "captures": [{"name":"userId","pointer":"/id"}]
+    },
+    {
+      "name": "Get captured user",
+      "method": "GET",
+      "url": "{{baseUrl}}/users/{{userId}}",
+      "checks": [{"type":"status","equals":200},{"type":"json","pointer":"/id","equals":42}]
+    },
+    {
+      "name": "Bearer auth",
+      "method": "GET",
+      "url": "{{baseUrl}}/auth",
+      "auth": {"type":"bearer","token":"{{DEMO_TOKEN}}"},
+      "checks": [{"type":"status","equals":200},{"type":"json","pointer":"/authenticated","equals":true}]
+    },
+    {
+      "name": "GraphQL",
+      "method": "POST",
+      "url": "{{baseUrl}}/graphql",
+      "body": {"type":"graphql","content":{"query":"query { hello }","variables":{}}},
+      "checks": [{"type":"status","equals":200},{"type":"exists","pointer":"/data/hello"}]
+    },
+    {
+      "name": "Data-driven query",
+      "method": "GET",
+      "url": "{{baseUrl}}/echo",
+      "params": [["name","{{name}}"],["iteration","{{iteration}}"]],
+      "checks": [{"type":"json","pointer":"/query/name/0","equals":"{{name}}"}]
+    }
+  ]
+}
