@@ -1,0 +1,3 @@
+# Git Repository Manager: no third-party Python packages required.
+# Runtime: Python 3.8+ and Git 2.23+ on PATH.
+# GUI also requires Tkinter (bundled with standard Windows Python).
